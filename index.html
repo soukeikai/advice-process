@@ -233,7 +233,7 @@ const QUESTIONS = [
 ];
 const FIELDS = QUESTIONS.filter(q => q.k).map(q => q.k);
 const STEPS = ['起案', '助言', '意思決定', '結果の報告'];
-const ST_CLASS = { 助言募集中: 'open', 決定待ち: 'wait', 実行中: 'run', 再検討中: 'wait', 見送り: 'done', 報告済み: 'done' };
+const ST_CLASS = { 助言募集中: 'open', 決定待ち: 'wait', 実行中: 'run', 再検討中: 'wait', 見送り: 'done', 報告なし: 'done', 報告済み: 'done' };
 const FILTERS = [
   { k: 'active', label: '進行中', test: i => ['助言募集中', '決定待ち', '実行中', '再検討中'].includes(i.状態) },
   { k: 'open', label: '助言募集中', test: i => i.状態 === '助言募集中' },
@@ -348,7 +348,7 @@ async function showDetail(id) {
   if (!r.ok) { main.innerHTML = `<div class="empty">${esc(why(r))}</div>`; return; }
   const p = r.item, adv = r.advice;
   setBar(p.題名 || '提案', '#/');
-  const stepNow = { 助言募集中: 1, 決定待ち: 2, 再検討中: 2, 実行中: 3, 見送り: 4, 報告済み: 4 }[p.状態] ?? 1;
+  const stepNow = { 助言募集中: 1, 決定待ち: 2, 再検討中: 2, 実行中: 3, 見送り: 4, 報告なし: 3, 報告済み: 4 }[p.状態] ?? 1;
   const left = leftText(p.助言締切);
 
   let action = '';
@@ -670,7 +670,7 @@ const Demo = (() => {
     { id: 'a1', 提案id: 'demo1', 名前: '見本 花子', 所属: 'ケール', 本文: '屋根の雨水をためるタンクもつけると、畑の水やりに使えそう！', 日時: new Date(now - 50 * H).toISOString(), 出どころ: 'アプリ' },
     { id: 'a2', 提案id: 'demo1', 名前: '見本 次郎', 所属: '総務経理', 本文: '廃材をもらうときは、受け取りの記録を残しておいてね。', 日時: new Date(now - 30 * H).toISOString(), 出どころ: 'Slack' },
   ];
-  const state = p => !p.決定 ? (Date.now() < new Date(p.助言締切) ? '助言募集中' : '決定待ち') : p.決定 === '再検討する' ? '再検討中' : p.決定 === '実行しない' ? '見送り' : p.報告 ? '報告済み' : '実行中';
+  const state = p => !p.決定 ? (Date.now() < new Date(p.助言締切) ? '助言募集中' : '決定待ち') : p.決定 === '再検討する' ? '再検討中' : p.決定 === '実行しない' ? '見送り' : p.報告 ? '報告済み' : p.取り込み ? '報告なし' : '実行中';
   const wait = v => new Promise(r => setTimeout(() => r(v), 250));
   return {
     call(action, b) {

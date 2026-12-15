@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<script src="https://soukeikai.github.io/portal/gate.js" data-app="助言プロセス"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6f9">
+<meta name="robots" content="noindex">
+<title>助言プロセス｜蒼渓会</title>
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+  :root {
+    --ao: #1d5fa6; --ao-deep: #123f73; --ao-soft: #edf3fa;
+    --grad: linear-gradient(145deg, #3a87d2 0%, #1d5fa6 55%, #154a86 100%);
+    --ink: #1c2330; --muted: #5f6b7a; --faint: #9aa4b2; --line: #e6eaf0; --bg: #f4f6f9; --card: #fff;
+    --ring: 0 0 0 1px rgba(16, 24, 40, .06), 0 1px 2px rgba(16, 24, 40, .04);
+    --safe-top: env(safe-area-inset-top, 0px);
+    /* 状態の色（色だけに頼らず、必ず文字も出す） */
+    --s-open: #1d5fa6; --s-open-bg: #e8f1fb;
+    --s-wait: #a2560b; --s-wait-bg: #fdf1e3;
+    --s-run: #23854a; --s-run-bg: #e5f3ea;
+    --s-done: #5f6b7a; --s-done-bg: #eef1f5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Zen Kaku Gothic New', -apple-system, 'Hiragino Sans', system-ui, sans-serif; color: var(--ink); background: var(--bg); letter-spacing: .02em; -webkit-font-smoothing: antialiased; line-height: 1.6; }
+  button, input, textarea, select { font-family: inherit; font-size: inherit; color: inherit; letter-spacing: inherit; }
+  button { cursor: pointer; border: none; background: none; -webkit-tap-highlight-color: transparent; }
+  a { color: var(--ao); -webkit-tap-highlight-color: transparent; }
+  .wrap { max-width: 640px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+  @media (min-width: 700px) { body { background: #e8ecf1; } .wrap { background: var(--bg); box-shadow: 0 0 0 1px var(--line); } }
+
+  .bar { background: rgba(244, 246, 249, .9); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); padding: calc(10px + var(--safe-top)) 12px 10px; display: flex; align-items: center; gap: 6px; position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line); }
+  .bar .ttl { font-size: 16px; font-weight: 700; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .icon-btn { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--ao); flex-shrink: 0; }
+  .icon-btn:active { background: rgba(29, 95, 166, .08); }
+  main { flex: 1; padding: 16px 20px 64px; }
+
+  .h1 { font-size: 24px; font-weight: 700; letter-spacing: .04em; }
+  .lead { font-size: 13px; color: var(--muted); margin: 4px 0 18px; }
+  .sec-label { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .08em; margin: 28px 4px 10px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 14px; font-weight: 700; font-size: 15px; }
+  .btn.primary { background: var(--grad); color: #fff; box-shadow: 0 4px 12px rgba(21, 74, 134, .22); }
+  .btn.primary:active { transform: translateY(1px); }
+  .btn.sub { background: var(--card); color: var(--ao); box-shadow: var(--ring); }
+  .btn.wide { width: 100%; }
+  .btn:disabled { opacity: .5; pointer-events: none; }
+
+  /* 絞り込み */
+  .seg { display: flex; gap: 6px; margin: 18px 0 12px; overflow-x: auto; scrollbar-width: none; }
+  .seg button { flex-shrink: 0; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--muted); background: var(--card); box-shadow: var(--ring); }
+  .seg button.on { background: var(--ink); color: #fff; box-shadow: none; }
+  .seg .n { font-weight: 400; margin-left: 4px; opacity: .75; }
+
+  /* 一覧 */
+  .group { background: var(--card); border-radius: 20px; box-shadow: var(--ring); overflow: hidden; }
+  .item { display: block; padding: 16px 18px; text-decoration: none; color: inherit; position: relative; }
+  .item + .item::before { content: ''; position: absolute; top: 0; left: 18px; right: 0; height: 1px; background: var(--line); }
+  .item:active { background: #f7f9fc; }
+  .item .top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .item .ttl { font-size: 16px; font-weight: 700; margin-top: 6px; line-height: 1.5; }
+  .item .meta { font-size: 12px; color: var(--muted); margin-top: 4px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .item .left { font-size: 12px; font-weight: 700; color: var(--s-open); }
+  .empty { text-align: center; color: var(--muted); font-size: 14px; padding: 36px 16px; line-height: 1.8; }
+
+  .st { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; padding: 3px 10px 3px 8px; border-radius: 999px; }
+  .st::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .st.open { color: var(--s-open); background: var(--s-open-bg); }
+  .st.wait { color: var(--s-wait); background: var(--s-wait-bg); }
+  .st.run { color: var(--s-run); background: var(--s-run-bg); }
+  .st.done { color: var(--s-done); background: var(--s-done-bg); }
+  .mine { font-size: 11px; color: var(--ao); border: 1px solid #c9dcf0; border-radius: 999px; padding: 1px 8px; }
+
+  /* 詳細 */
+  .d-head .ttl { font-size: 22px; font-weight: 700; line-height: 1.5; margin: 10px 0 6px; }
+  .d-head .meta { font-size: 13px; color: var(--muted); }
+  .steps { display: flex; margin: 20px 0 4px; }
+  .steps li { list-style: none; flex: 1; text-align: center; font-size: 11px; color: var(--faint); position: relative; padding-top: 22px; }
+  .steps li::before { content: ''; position: absolute; top: 4px; left: 50%; transform: translateX(-50%); width: 12px; height: 12px; border-radius: 50%; background: #d6dce4; z-index: 1; }
+  .steps li::after { content: ''; position: absolute; top: 9px; left: -50%; width: 100%; height: 2px; background: #d6dce4; }
+  .steps li:first-child::after { display: none; }
+  .steps li.done, .steps li.now { color: var(--ink); }
+  .steps li.done::before, .steps li.done::after, .steps li.now::after { background: var(--ao); }
+  .steps li.now::before { background: #fff; box-shadow: 0 0 0 3px var(--ao); }
+  .steps li.now { font-weight: 700; color: var(--ao); }
+
+  .card { background: var(--card); border-radius: 20px; box-shadow: var(--ring); padding: 6px 18px; }
+  .f { padding: 14px 0; }
+  .f + .f { border-top: 1px solid var(--line); }
+  .f .k { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .f .v { font-size: 15px; white-space: pre-wrap; word-break: break-word; margin-top: 4px; }
+  .f .v.none { color: var(--faint); }
+
+  .notice { border-radius: 16px; padding: 14px 16px; font-size: 14px; line-height: 1.7; }
+  .notice.open { background: var(--s-open-bg); color: var(--ao-deep); }
+  .notice.wait { background: var(--s-wait-bg); color: #6d3a08; }
+  .notice b { font-weight: 700; }
+
+  .adv { padding: 14px 0; }
+  .adv + .adv { border-top: 1px solid var(--line); }
+  .adv .who { font-size: 13px; font-weight: 700; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .adv .who small { font-size: 11px; font-weight: 400; color: var(--faint); }
+  .adv .src { font-size: 10px; font-weight: 700; color: var(--muted); background: #eef1f5; border-radius: 6px; padding: 1px 6px; }
+  .adv .tx { font-size: 15px; white-space: pre-wrap; word-break: break-word; margin-top: 4px; }
+
+  .compose { margin-top: 12px; }
+  textarea, input[type=text], input[type=date] { width: 100%; border: 1.5px solid #d6dce4; border-radius: 14px; padding: 12px 14px; font-size: 16px; background: #fff; line-height: 1.6; }
+  textarea { min-height: 96px; resize: vertical; }
+  textarea:focus, input:focus { outline: none; border-color: var(--ao); box-shadow: 0 0 0 3px rgba(29, 95, 166, .12); }
+  .compose .row { display: flex; justify-content: flex-end; margin-top: 8px; }
+
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+  .choices label { display: flex; align-items: center; gap: 8px; padding: 12px; border-radius: 14px; background: #fff; box-shadow: var(--ring); font-size: 14px; font-weight: 700; cursor: pointer; }
+  .choices input { accent-color: var(--ao); width: 18px; height: 18px; }
+  .choices label:has(input:checked) { box-shadow: 0 0 0 2px var(--ao); background: var(--ao-soft); }
+
+  /* 起案フォーム */
+  .q { margin-bottom: 22px; }
+  .q label { display: block; font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .q .req { font-size: 11px; color: #8d2f27; margin-left: 6px; }
+  .q .hint { font-size: 12px; color: var(--muted); margin-bottom: 8px; line-height: 1.6; }
+  .q-group { font-size: 13px; font-weight: 700; color: var(--ao); letter-spacing: .08em; margin: 30px 0 14px; padding-bottom: 6px; border-bottom: 2px solid var(--ao-soft); }
+  .sticky-foot { position: sticky; bottom: 0; padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(rgba(244,246,249,0), var(--bg) 30%); }
+
+  .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(20px); background: var(--ink); color: #fff; font-size: 14px; padding: 12px 18px; border-radius: 14px; opacity: 0; transition: .25s; z-index: 20; max-width: calc(100% - 40px); }
+  .toast.on { opacity: 1; transform: translateX(-50%); }
+  .toast.err { background: #8d2f27; }
+  .loading { text-align: center; color: var(--muted); padding: 48px 0; font-size: 14px; }
+  .demo-tag { font-size: 11px; color: #a2560b; background: #fdf1e3; padding: 2px 8px; border-radius: 999px; margin-left: 6px; }
+  .link-row { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .small { font-size: 12px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips label { cursor: pointer; }
+  .chips input { position: absolute; opacity: 0; pointer-events: none; }
+  .chips span { display: inline-block; padding: 8px 14px; border-radius: 999px; background: #fff; box-shadow: var(--ring); font-size: 14px; }
+  .chips input:checked + span { background: var(--ao); color: #fff; box-shadow: none; font-weight: 700; }
+  .pick-sel { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .pick-sel:empty { display: none; }
+  .pick-sel button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px 6px 12px; border: 0; border-radius: 999px; background: var(--ao); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .pick-sel button b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: rgba(255,255,255,.22); font-size: 13px; }
+  .pick-box { position: relative; }
+  .pick-list { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 20; margin: 0; padding: 4px; list-style: none; background: #fff; border-radius: 12px; box-shadow: 0 8px 24px rgba(20,40,80,.16), var(--ring); max-height: 240px; overflow: auto; }
+  .pick-list:empty { display: none; }
+  .pick-list li { padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 15px; }
+  .pick-list li:hover, .pick-list li.on { background: #eef3fb; }
+  .pick-list li.none { color: var(--faint); cursor: default; background: none; }
+  .pick-other { margin-top: 10px; }
+  .pick-other .hint { margin-bottom: 4px; }
+  .chips input:focus-visible + span { outline: 2px solid var(--ao); outline-offset: 2px; }
+  .cat { font-size: 11px; color: var(--muted); background: #eef1f5; border-radius: 6px; padding: 2px 8px; }
+  .yen { position: relative; }
+  .yen input { padding-right: 40px; }
+  .yen::after { content: '円'; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; }
+  .adv .ops { display: flex; gap: 14px; margin-top: 6px; }
+  .adv .ops button { font-size: 12px; color: var(--ao); font-weight: 700; padding: 4px 0; }
+  .adv .ops button.del { color: #8d2f27; }
+  .adv .edited { font-size: 11px; color: var(--faint); }
+  .top-links { display: flex; justify-content: flex-end; margin-top: 10px; }
+  .top-links a { font-size: 13px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 2px; }
+
+  /* 統計 */
+  .tabs2 { display: inline-flex; background: #e8ecf1; border-radius: 12px; padding: 3px; }
+  .tabs2 button { padding: 7px 14px; border-radius: 9px; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .tabs2 button.on { background: #fff; color: var(--ink); box-shadow: var(--ring); }
+  .period { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 16px 0 6px; }
+  .period select { border: 1.5px solid #d6dce4; border-radius: 12px; padding: 8px 12px; font-size: 15px; background: #fff; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  .kpi { background: var(--card); border-radius: 18px; box-shadow: var(--ring); padding: 14px; }
+  .kpi .k { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .kpi .v { font-size: 22px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; letter-spacing: 0; white-space: nowrap; }
+  .kpi .v.money { font-size: 16px; }
+  .kpi .v small { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 2px; }
+  table.t { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  table.t th { font-size: 11px; color: var(--muted); font-weight: 700; text-align: right; padding: 10px 0 6px; }
+  table.t th:first-child, table.t td:first-child { text-align: left; }
+  table.t td { padding: 10px 0; border-top: 1px solid var(--line); text-align: right; vertical-align: middle; }
+  table.t td.bar-cell { width: 38%; padding-left: 12px; }
+  .hbar { height: 8px; border-radius: 4px; background: var(--ao); min-width: 2px; }
+  .months { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; align-items: end; height: 110px; padding-top: 14px; }
+  .months .m { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; }
+  .months .m .c { width: 100%; max-width: 18px; background: var(--ao); border-radius: 4px 4px 0 0; }
+  .months .m .n { font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .months .m .l { font-size: 10px; color: var(--faint); white-space: nowrap; }
+  .lock { font-size: 11px; color: var(--muted); display: inline-flex; gap: 4px; align-items: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <a class="icon-btn" id="back" href="https://soukeikai.github.io/portal/" aria-label="もどる">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <div class="ttl" id="bar-ttl">助言プロセス</div>
+  </header>
+  <main id="main"><div class="loading">読みこみ中…</div></main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* ================= 設定 ================= */
+const CONFIG = {
+  // 助言プロセスの Apps Script ウェブアプリの URL（デプロイしたら入れる）
+  API_URL: 'https://script.google.com/macros/s/AKfycbyk1jhzs-JtnVd8Wk0zjJWo9wOpoNd9zNe-uuwPzVg01ETRho71q4nSBWam4hmxFKFL/exec',
+  PORTAL_URL: 'https://soukeikai.github.io/portal/',
+  HOURS: 48,
+};
+const DECISIONS = ['実行する', '修正して実行する', '再検討する', '実行しない'];
+let CATEGORIES = ['支援・暮らし', '仕事・作業', '食・生産', '設備・環境', '人・研修', '仕組み・業務改善', '地域・広報', 'イベント', 'その他'];
+let ME = { stats: false };
+let MEMBERS = [];   // 協力する人の候補（助言プロセスの Slack チャンネルにいる人）
+let membersP = null;
+const loadMembers = () => membersP || (membersP = api('members').then(r => { if (r.ok) MEMBERS = r.members || []; }));
+// 起案の項目（今までのフォームと同じ順番・同じ説明）
+const QUESTIONS = [
+  { group: '提案' },
+  { k: '題名', label: '題名', req: true, one: true },
+  { k: 'カテゴリ', label: 'カテゴリ', cat: true, hint: 'あてはまるものを選んでね（いくつでも）。統計で「どんな話題が多かったか」を見るのに使います' },
+  { group: '関係者', hint: '影響を受ける人・協力する人' },
+  { k: '影響を受ける人', label: '影響を受ける人' },
+  { k: '協力する人', label: '協力する人', pick: true, hint: '名前を打って選ぶと、Slack でその人にメンション（＠）がつきます。起案のときと、意思決定のときにお知らせが届きます' },
+  { group: '意思と理由' },
+  { k: '意思', label: '意思', req: true, hint: 'いつ、何を、どうしたい（簡潔に）' },
+  { k: '理由', label: '理由', hint: 'その意思をもったプロセス（課題に感じた経緯や、意思が生まれた背景）' },
+  { group: '具体策', hint: 'やりたいことの詳しい説明・スケジュール・必要経費・効果' },
+  { k: 'why', label: 'WHY（法人・事業所）へ、どのように繋がるか' },
+  { k: '詳しい説明', label: 'やりたい事の詳しい説明' },
+  { k: 'スケジュール', label: 'スケジュール' },
+  { k: '必要経費', label: '必要経費', hint: '何にいくらかかるか' },
+  { k: '予定金額', label: '必要経費の合計（円）', yen: true, hint: '数字だけ。かからないときは 0。統計で事業所ごとの金額を出すのに使います' },
+  { k: '効果', label: '効果' },
+];
+const FIELDS = QUESTIONS.filter(q => q.k).map(q => q.k);
+const STEPS = ['起案', '助言', '意思決定', '結果の報告'];
+const ST_CLASS = { 助言募集中: 'open', 決定待ち: 'wait', 実行中: 'run', 再検討中: 'wait', 見送り: 'done', 報告済み: 'done' };
+const FILTERS = [
+  { k: 'active', label: '進行中', test: i => ['助言募集中', '決定待ち', '実行中', '再検討中'].includes(i.状態) },
+  { k: 'open', label: '助言募集中', test: i => i.状態 === '助言募集中' },
+  { k: 'mine', label: '自分の起案', test: i => i.自分 },
+  { k: 'all', label: 'すべて', test: () => true },
+];
+const REASONS = {
+  not_found: 'この提案が見つかりませんでした。', not_yours: 'これを直せるのは、起案した人と管理者だけです。',
+  too_early: `助言の ${CONFIG.HOURS} 時間（平日だけで数えます）がたってから意思決定できます。`, no_stats: '統計は、管理者だけが見られます。', need_title: '題名と意思は必ず書いてください。',
+  empty: '何か書いてから送ってください。', busy: 'ほかの人が書きこみ中です。少し待ってからもう一度ためしてください。',
+  no_decision: '先に意思決定をしてください。', not_listed: '名簿で確かめられませんでした。', inactive: '名簿で確かめられませんでした。',
+  no_token: 'ログインの期限が切れました。画面を開き直してください。', bad_token: 'ログインの期限が切れました。画面を開き直してください。',
+  server_error: 'エラーが出ました。少し待ってからもう一度ためしてください。', network: 'ネットにつながっていないようです。',
+  no_api: 'まだサーバーの設定が入っていません（API_URL）。',
+};
+
+/* ================= 小物 ================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmtDate = s => { if (!s) return ''; const d = new Date(s); return isNaN(d) ? String(s) : `${d.getMonth() + 1}/${d.getDate()}`; };
+const fmtDateY = s => { if (!s) return ''; const d = new Date(s); return isNaN(d) ? String(s) : `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`; };
+// 期日：時間があれば「12/17 15:00まで」、日付だけ（昔の分）なら「12/17」
+const fmtDue = s => String(s).includes('T') ? fmtTime(s) + 'まで' : fmtDate(s);
+const fmtTime = s => { const d = new Date(s); return isNaN(d) ? '' : `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+function leftText(deadline) {
+  const ms = new Date(deadline) - Date.now();
+  if (!(ms > 0)) return '';
+  const h = Math.floor(ms / 3600e3), m = Math.floor(ms % 3600e3 / 60e3);
+  return h >= 1 ? `あと${h}時間` : `あと${m}分`;
+}
+function toast(text, err) {
+  const t = $('toast'); t.textContent = text; t.className = 'toast on' + (err ? ' err' : '');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.className = 'toast', 3200);
+}
+const yen = n => n == null || n === '' ? '' : Number(n).toLocaleString('ja-JP') + '円';
+const catChips = a => (a || []).map(c => `<span class="cat">${esc(c)}</span>`).join(' ');
+const stBadge = s => `<span class="st ${ST_CLASS[s] || 'done'}">${esc(s)}</span>`;
+
+/* ================= サーバーとのやりとり ================= */
+let isDemo = false;
+async function api(action, body = {}) {
+  if (isDemo) return Demo.call(action, body);
+  if (!CONFIG.API_URL) return { ok: false, reason: 'no_api' };
+  const credential = SoukeikaiGate.credential();
+  if (!credential) { await SoukeikaiGate.recheck?.(); }
+  try {
+    const res = await fetch(CONFIG.API_URL, { method: 'POST', body: JSON.stringify({ ...body, action, credential: SoukeikaiGate.credential() }) });
+    if (!res.ok) throw new Error('http ' + res.status);
+    return await res.json();
+  } catch (e) { return { ok: false, reason: 'network' }; }
+}
+const why = r => REASONS[r && r.reason] || REASONS.server_error;
+
+/* ================= 画面の切りかえ（#/ 、#/new 、#/p/ID 、#/p/ID/edit） ================= */
+function route() {
+  const h = location.hash.replace(/^#\/?/, '');
+  const m = h.match(/^p\/([\w-]+)(\/edit)?$/);
+  window.scrollTo(0, 0);
+  if (h === 'new') return showForm(null);
+  if (h === 'stats') return showStats();
+  if (m && m[2]) return showForm(m[1]);
+  if (m) return showDetail(m[1]);
+  return showList();
+}
+function setBar(title, backHref) {
+  $('bar-ttl').innerHTML = esc(title) + (isDemo ? '<span class="demo-tag">見本</span>' : '');
+  $('back').href = backHref;
+  document.title = (title === '助言プロセス' ? '' : title + '｜') + '助言プロセス｜蒼渓会';
+}
+
+/* ---------- 一覧 ---------- */
+let filter = sessionStorage.getItem('ap-filter') || 'active';
+async function showList() {
+  setBar('助言プロセス', CONFIG.PORTAL_URL);
+  const main = $('main');
+  main.innerHTML = '<div class="loading">読みこみ中…</div>';
+  const r = await api('list');
+  if (!r.ok) { main.innerHTML = `<div class="empty">${esc(why(r))}</div>`; return; }
+  const items = r.items;
+  const draw = () => {
+    const f = FILTERS.find(x => x.k === filter) || FILTERS[0];
+    const list = items.filter(f.test);
+    main.innerHTML = `
+      <div class="h1">助言プロセス</div>
+      <div class="lead">提案して、助言をもらって、自分で決める。</div>
+      ${ME.stats ? `<div class="top-links" style="margin-top:-8px;margin-bottom:8px"><a href="#/stats"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>統計を見る</a></div>` : ''}
+      <a class="btn primary wide" href="#/new">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>起案する</a>
+      <div class="seg" role="tablist">${FILTERS.map(x => `<button role="tab" data-f="${x.k}" class="${x.k === filter ? 'on' : ''}">${x.label}<span class="n">${items.filter(x.test).length}</span></button>`).join('')}</div>
+      ${list.length ? `<div class="group">${list.map(itemRow).join('')}</div>`
+        : `<div class="group"><div class="empty">${filter === 'mine' ? 'まだ起案していません。' : 'ここに出る提案はありません。'}</div></div>`}`;
+    main.querySelectorAll('.seg button').forEach(b => b.onclick = () => { filter = b.dataset.f; sessionStorage.setItem('ap-filter', filter); draw(); });
+  };
+  draw();
+}
+function itemRow(i) {
+  const left = i.状態 === '助言募集中' ? leftText(i.助言締切) : '';
+  return `<a class="item" href="#/p/${encodeURIComponent(i.id)}">
+    <div class="top">${stBadge(i.状態)}${i.自分 ? '<span class="mine">自分</span>' : ''}${left ? `<span class="left">${left}</span>` : ''}</div>
+    <div class="ttl">${esc(i.題名)}</div>
+    ${i.カテゴリ && i.カテゴリ.length ? `<div style="margin-top:6px">${catChips(i.カテゴリ)}</div>` : ''}
+    <div class="meta"><span>${esc(i.起案者)}${i.所属 ? '・' + esc(i.所属) : ''}</span><span>起案 ${fmtDate(i.起案日時)}</span><span>助言 ${i.助言数}件</span>${i.期日 ? `<span>期日 ${fmtDue(i.期日)}</span>` : ''}</div>
+  </a>`;
+}
+
+/* ---------- 詳細 ---------- */
+async function showDetail(id) {
+  setBar('提案', '#/');
+  const main = $('main');
+  main.innerHTML = '<div class="loading">読みこみ中…</div>';
+  const r = await api('get', { id });
+  if (!r.ok) { main.innerHTML = `<div class="empty">${esc(why(r))}</div>`; return; }
+  const p = r.item, adv = r.advice;
+  setBar(p.題名 || '提案', '#/');
+  const stepNow = { 助言募集中: 1, 決定待ち: 2, 再検討中: 2, 実行中: 3, 見送り: 4, 報告済み: 4 }[p.状態] ?? 1;
+  const left = leftText(p.助言締切);
+
+  let action = '';
+  if (p.状態 === '助言募集中') {
+    action = `<div class="notice open">助言を募集中です。<b>${fmtTime(p.助言締切)}</b> まで（土日・祝日はふくめません）。<br>${p.自分 ? 'この時間がたつと、意思決定できるようになります（Slack の DM でもお知らせします）。' : '気づいたこと・心配なこと・応援を、下の「助言」に書いてください。'}</div>`;
+  } else if (p.状態 === '決定待ち' && p.直せる) {
+    action = decideBox(p, '助言の時間がたちました。もらった助言をふまえて、意思決定をしてください。');
+  } else if (p.状態 === '決定待ち') {
+    action = `<div class="notice wait">起案した人の意思決定を待っています。</div>`;
+  }
+
+  main.innerHTML = `
+    <div class="d-head">
+      ${stBadge(p.状態)}${p.取り込み ? ' <span class="small">（フォームからの引っ越し分）</span>' : ''}
+      <div class="ttl">${esc(p.題名)}</div>
+      <div class="meta">${esc(p.起案者)}${p.所属 ? '・' + esc(p.所属) : ''}　起案 ${fmtDateY(p.起案日時)}${p.期日 ? `　期日 ${fmtDue(p.期日)}` : ''}</div>
+      ${p.カテゴリ && p.カテゴリ.length ? `<div style="margin-top:8px">${catChips(p.カテゴリ)}</div>` : ''}
+    </div>
+    <ol class="steps">${STEPS.map((s, i) => `<li class="${i < stepNow ? 'done' : i === stepNow ? 'now' : ''}">${s}</li>`).join('')}</ol>
+    ${action ? `<div style="margin-top:18px">${action}</div>` : ''}
+    ${p.決定 ? decisionView(p) : ''}
+
+    <div class="sec-label">提案の中身</div>
+    <div class="card">${FIELDS.filter(k => k !== '題名' && k !== 'カテゴリ').map(k => field(QUESTIONS.find(q => q.k === k).label, k === '予定金額' ? yen(p[k]) : k === '協力する人' ? [...(p.協力者 || []).map(h => h.name), p[k]].filter(Boolean).join('、') : p[k])).join('')}</div>
+    <div class="link-row">
+      ${p.直せる ? `<a class="btn sub" href="#/p/${encodeURIComponent(p.id)}/edit">中身を直す</a>` : ''}
+      ${p.slack ? `<a class="btn sub" href="${esc(p.slack)}" target="_blank" rel="noopener">Slack のスレッドを開く</a>` : ''}
+    </div>
+
+    <div class="sec-label">助言 ${adv.length}件</div>
+    <div class="card">
+      ${adv.length ? adv.map(a => `<div class="adv"><div class="who">${esc(a.名前)}${a.所属 ? `<small>${esc(a.所属)}</small>` : ''}<small>${fmtTime(a.日時)}</small>${a.出どころ === 'Slack' ? '<span class="src">Slack から</span>' : ''}${a.直した ? '<span class="edited">（直しました）</span>' : ''}</div><div class="tx">${esc(a.本文)}</div>${a.直せる ? `<div class="ops"><button data-edit="${esc(a.id)}">直す</button><button class="del" data-del="${esc(a.id)}">取り消す</button></div>` : ''}</div>`).join('')
+        : '<div class="empty" style="padding:20px 0">まだ助言はありません。</div>'}
+    </div>
+    <div class="compose">
+      <textarea id="adv-text" placeholder="助言を書く（Slack のスレッドにも流れます）"></textarea>
+      <div class="row"><button class="btn primary" id="adv-send">助言を送る</button></div>
+    </div>
+
+    ${p.決定 && p.直せる ? reportBox(p) : p.報告 ? reportView(p) : ''}
+  `;
+
+  $('adv-send').onclick = async e => {
+    const text = $('adv-text').value.trim();
+    if (!text) return toast(REASONS.empty, true);
+    e.target.disabled = true;
+    const res = await api('advise', { id, text });
+    e.target.disabled = false;
+    if (!res.ok) return toast(why(res), true);
+    toast('助言を送りました');
+    showDetail(id);
+  };
+  main.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => {
+    const a = adv.find(x => x.id === b.dataset.edit);
+    const box = b.closest('.adv');
+    box.innerHTML = `<textarea>${esc(a.本文)}</textarea><div class="ops"><button data-save>保存する</button><button data-cancel>やめる</button></div>`;
+    box.querySelector('[data-cancel]').onclick = () => showDetail(id);
+    box.querySelector('[data-save]').onclick = async e => {
+      const text = box.querySelector('textarea').value.trim();
+      if (!text) return toast(REASONS.empty, true);
+      e.target.disabled = true;
+      const res = await api('editAdvice', { adviceId: a.id, text });
+      if (!res.ok) { e.target.disabled = false; return toast(why(res), true); }
+      toast('助言を直しました（Slack のほうも直ります）'); showDetail(id);
+    };
+  });
+  main.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
+    if (!confirm('この助言を取り消します。Slack のスレッドからも消えます。よいですか？')) return;
+    b.disabled = true;
+    const res = await api('deleteAdvice', { adviceId: b.dataset.del });
+    if (!res.ok) { b.disabled = false; return toast(why(res), true); }
+    toast('助言を取り消しました'); showDetail(id);
+  });
+  const dBtn = $('dec-send');
+  if (dBtn) dBtn.onclick = async () => {
+    const c = main.querySelector('input[name=dec]:checked');
+    if (!c) return toast('決定をえらんでください', true);
+    if (!confirm(`「${c.value}」で決定します。Slack のチャンネルにも流れます。よいですか？`)) return;
+    dBtn.disabled = true;
+    const res = await api('decide', { id, decision: c.value, note: $('dec-note').value.trim() });
+    dBtn.disabled = false;
+    if (!res.ok) return toast(why(res), true);
+    toast('意思決定を記録しました');
+    showDetail(id);
+  };
+  const ch = $('dec-change');
+  if (ch) ch.onclick = () => { ch.closest('.card').outerHTML = decideBox(p, '決定を変えます。変えた内容も Slack に流れます。'); bindAgain(id, p); };
+  const rBtn = $('rep-send');
+  if (rBtn) rBtn.onclick = async () => {
+    const text = $('rep-text').value.trim();
+    if (!text) return toast(REASONS.empty, true);
+    rBtn.disabled = true;
+    const res = await api('report', { id, text, amount: $('rep-yen').value.trim() });
+    rBtn.disabled = false;
+    if (!res.ok) return toast(why(res), true);
+    toast('結果の報告を記録しました');
+    showDetail(id);
+  };
+}
+function bindAgain(id) { // 決定を変えるときに出した箱のボタンをつなぐ
+  const dBtn = $('dec-send');
+  dBtn.onclick = async () => {
+    const c = document.querySelector('input[name=dec]:checked');
+    if (!c) return toast('決定をえらんでください', true);
+    if (!confirm(`「${c.value}」に変えます。Slack のチャンネルにも流れます。よいですか？`)) return;
+    dBtn.disabled = true;
+    const res = await api('decide', { id, decision: c.value, note: $('dec-note').value.trim() });
+    dBtn.disabled = false;
+    if (!res.ok) return toast(why(res), true);
+    toast('意思決定を変えました');
+    showDetail(id);
+  };
+}
+function field(label, v) {
+  const s = String(v == null ? '' : v).trim();
+  return `<div class="f"><div class="k">${esc(label)}</div><div class="v${s ? '' : ' none'}">${s ? esc(s) : '（書かれていません）'}</div></div>`;
+}
+function decideBox(p, msg) {
+  return `<div class="card" style="padding:16px 18px">
+    <div style="font-weight:700">意思決定</div>
+    <div class="small" style="margin-top:4px">${esc(msg)}</div>
+    <div class="choices">${DECISIONS.map(d => `<label><input type="radio" name="dec" value="${d}" ${p.決定 === d ? 'checked' : ''}>${d}</label>`).join('')}</div>
+    <textarea id="dec-note" placeholder="いつから実行するのか、どのように再検討するかなど（Slack にも流れます）">${esc(p.決定の内容 || '')}</textarea>
+    <div style="margin-top:10px"><button class="btn primary wide" id="dec-send">決定して Slack に流す</button></div>
+  </div>`;
+}
+function decisionView(p) {
+  return `<div class="sec-label">意思決定</div>
+    <div class="card"><div class="f"><div class="k">決定（${fmtTime(p.決定日時)}）</div><div class="v" style="font-weight:700">${esc(p.決定)}</div></div>
+    ${p.決定の内容 ? field('いつから・どのように', p.決定の内容) : ''}
+    ${p.直せる ? '<div class="f"><button class="btn sub" id="dec-change">決定を変える</button></div>' : ''}</div>`;
+}
+function reportView(p) {
+  return `<div class="sec-label">結果の報告</div>
+    <div class="card">${field(`報告（${fmtTime(p.報告日時)}）`, p.報告)}${p.実際金額 != null ? field('実際にかかった金額', yen(p.実際金額)) : ''}</div>`;
+}
+function reportBox(p) {
+  return `<div class="sec-label">結果の報告</div>
+    <div class="card" style="padding:16px 18px">
+      ${p.報告 && p.実際金額 != null ? `<div class="f" style="padding-top:0"><div class="k">実際にかかった金額</div><div class="v">${yen(p.実際金額)}</div></div>` : ''}
+      ${p.報告 ? `<div class="small">報告ずみ（${fmtTime(p.報告日時)}）。書き直すと上書きされます（前の文は記録に残ります）。</div>` : '<div class="small">実行した結果（効果）を書いてください。アプリの中だけに残ります。<br>報告するまで、意思決定から1週間後・1か月後・そのあとは半月ごとに Slack の DM でお知らせします（5回まで）。</div>'}
+      <textarea id="rep-text" style="margin-top:10px" placeholder="やってみてどうだったか">${esc(p.報告 || '')}</textarea>
+      <div style="margin-top:12px;font-size:14px;font-weight:700">実際にかかった金額</div>
+      <div class="small" style="margin:2px 0 6px">数字だけ。${p.予定金額 != null ? `予定は ${yen(p.予定金額)}。` : ''}かからなかったときは 0</div>
+      <div class="yen"><input type="text" inputmode="numeric" id="rep-yen" value="${p.実際金額 ?? ''}"></div>
+      <div style="margin-top:10px"><button class="btn primary wide" id="rep-send">${p.報告 ? '報告を直す' : '報告する'}</button></div>
+    </div>`;
+}
+
+/* ---------- 統計（見られる権限の人だけ） ---------- */
+const fy = d => d.getMonth() >= 3 ? d.getFullYear() : d.getFullYear() - 1;   // 年度は4月はじまり
+let statMode = 'fy', statVal = null;
+async function showStats() {
+  setBar('統計', '#/');
+  const main = $('main');
+  main.innerHTML = '<div class="loading">読みこみ中…</div>';
+  const r = await api('stats');
+  if (!r.ok) { main.innerHTML = `<div class="empty">${esc(why(r))}</div>`; return; }
+  const all = r.items.map(i => ({ ...i, d: new Date(i.起案日時) })).filter(i => !isNaN(i.d));
+  const keyOf = i => statMode === 'fy' ? fy(i.d) : i.d.getFullYear();
+  const draw = () => {
+    const keys = [...new Set(all.map(keyOf))].sort((a, b) => b - a);
+    const nowKey = statMode === 'fy' ? fy(new Date()) : new Date().getFullYear();
+    if (!keys.includes(nowKey)) keys.unshift(nowKey);
+    if (statVal == null || !keys.includes(statVal)) statVal = keys[0];
+    const list = all.filter(i => keyOf(i) === statVal);
+    const sum = (a, k) => a.reduce((t, i) => t + (Number(i[k]) || 0), 0);
+    const group = (keyFn) => { const m = new Map(); list.forEach(i => [].concat(keyFn(i)).forEach(k => { k = k || '（なし）'; if (!m.has(k)) m.set(k, []); m.get(k).push(i); })); return [...m].sort((a, b) => b[1].length - a[1].length); };
+    const maxN = g => Math.max(1, ...g.map(([, a]) => a.length));
+    const bars = (g, extra) => { const mx = maxN(g); return g.map(([k, a]) => `<tr><td>${esc(k)}</td><td>${a.length}件</td>${extra ? extra(a) : ''}<td class="bar-cell"><div class="hbar" style="width:${a.length / mx * 100}%"></div></td></tr>`).join(''); };
+    const byDept = group(i => i.所属), byCat = group(i => i.カテゴリ && i.カテゴリ.length ? i.カテゴリ : 'カテゴリなし'), byDec = group(i => i.決定 || '（まだ決めていない）'), byWho = group(i => i.起案者);
+    const months = statMode === 'fy' ? [4,5,6,7,8,9,10,11,12,1,2,3] : [1,2,3,4,5,6,7,8,9,10,11,12];
+    const mc = months.map(m => list.filter(i => i.d.getMonth() + 1 === m).length), mmax = Math.max(1, ...mc);
+    const label = v => statMode === 'fy' ? `${v}年度` : `${v}年`;
+    main.innerHTML = `
+      <div class="h1">統計</div>
+      <div class="lead"><span class="lock"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>管理者だけが見られる画面です</span></div>
+      <div class="period">
+        <div class="tabs2"><button data-m="fy" class="${statMode === 'fy' ? 'on' : ''}">年度</button><button data-m="y" class="${statMode === 'y' ? 'on' : ''}">年</button></div>
+        <select id="st-val">${keys.map(k => `<option value="${k}" ${k === statVal ? 'selected' : ''}>${label(k)}</option>`).join('')}</select>
+      </div>
+      <div class="small">${statMode === 'fy' ? `${statVal}年4月〜${statVal + 1}年3月` : `${statVal}年1月〜12月`}・起案した日で数えています</div>
+      <div class="kpis">
+        <div class="kpi"><div class="k">起案</div><div class="v">${list.length}<small>件</small></div></div>
+        <div class="kpi"><div class="k">予定の金額</div><div class="v money">${sum(list, '予定金額').toLocaleString('ja-JP')}<small>円</small></div></div>
+        <div class="kpi"><div class="k">実際の金額</div><div class="v money">${sum(list, '実際金額').toLocaleString('ja-JP')}<small>円</small></div></div>
+      </div>
+      ${list.length ? `
+      <div class="sec-label">事業所ごと</div>
+      <div class="card"><table class="t"><tr><th>所属</th><th>件数</th><th>予定</th><th>実際</th></tr>
+        ${byDept.map(([k, a]) => `<tr><td>${esc(k)}</td><td>${a.length}件</td><td>${sum(a, '予定金額').toLocaleString('ja-JP')}円</td><td>${sum(a, '実際金額').toLocaleString('ja-JP')}円</td></tr>`).join('')}</table></div>
+      <div class="sec-label">カテゴリごと（どんな話題が多かったか）</div>
+      <div class="card"><table class="t"><tr><th>カテゴリ</th><th>件数</th><th></th></tr>${bars(byCat)}</table></div>
+      <div class="sec-label">月ごとの起案（数字は月）</div>
+      <div class="card"><div class="months">${months.map((m, j) => `<div class="m"><div class="n">${mc[j] || ''}</div><div class="c" style="height:${mc[j] / mmax * 70}px"></div><div class="l">${m}</div></div>`).join('')}</div></div>
+      <div class="sec-label">意思決定の内訳</div>
+      <div class="card"><table class="t"><tr><th>決定</th><th>件数</th><th></th></tr>${bars(byDec)}</table></div>
+      <div class="sec-label">人ごとの起案</div>
+      <div class="card"><table class="t"><tr><th>起案者</th><th>件数</th><th></th></tr>${bars(byWho)}</table></div>
+      ` : '<div class="empty">この期間の起案はありません。</div>'}
+      <div class="link-row"><button class="btn sub" id="st-csv">CSV で書き出す（${esc(label(statVal))}）</button></div>
+      <div class="note small" style="margin-top:10px">CSV は表計算ソフトで開けます。必要な人に渡すときは、人の名前が入っていることに気をつけてね。</div>`;
+    main.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { statMode = b.dataset.m; statVal = null; draw(); });
+    $('st-val').onchange = e => { statVal = Number(e.target.value); draw(); };
+    $('st-csv').onclick = () => {
+      const head = ['起案日', '題名', '起案者', '所属', 'カテゴリ', '意思決定', '状態', '必要経費（円）', '実際にかかった金額（円）'];
+      const q = v => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+      const rows = list.map(i => [fmtDateY(i.起案日時), i.題名, i.起案者, i.所属, (i.カテゴリ || []).join('、'), i.決定 || '', i.状態, i.予定金額 ?? '', i.実際金額 ?? ''].map(q).join(','));
+      const blob = new Blob(['\ufeff' + [head.map(q).join(','), ...rows].join('\r\n')], { type: 'text/csv' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `助言プロセス_${label(statVal)}.csv`; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+  };
+  draw();
+}
+
+/* ---------- 起案・直す ---------- */
+const DRAFT = 'ap-draft';
+async function showForm(id) {
+  const main = $('main');
+  let p = {};
+  if (id) {
+    setBar('中身を直す', `#/p/${encodeURIComponent(id)}`);
+    main.innerHTML = '<div class="loading">読みこみ中…</div>';
+    const r = await api('get', { id });
+    if (!r.ok) { main.innerHTML = `<div class="empty">${esc(why(r))}</div>`; return; }
+    if (!r.item.直せる) { main.innerHTML = `<div class="empty">${esc(REASONS.not_yours)}</div>`; return; }
+    p = r.item;
+  } else {
+    setBar('起案する', '#/');
+    try { p = JSON.parse(localStorage.getItem(DRAFT) || '{}'); } catch (e) { p = {}; }
+  }
+  main.innerHTML = `
+    ${id ? '' : `<div class="lead" style="margin-top:0">起案すると Slack の #a0-03-助言プロセス に題名と意思が流れて、${CONFIG.HOURS} 時間（平日だけで数えます）の助言の募集が始まります。期日（意思決定の日時）は、起案から ${CONFIG.HOURS} 時間後が「○日の何時まで」で自動で入ります。起案者の名前と所属は名簿から入ります。</div>`}
+    <form id="form" novalidate>
+      ${QUESTIONS.map(q => q.group ? `<div class="q-group">${esc(q.group)}${q.hint ? `<div class="small" style="font-weight:400;letter-spacing:0;margin-top:2px">${esc(q.hint)}</div>` : ''}</div>`
+        : `<div class="q"><label for="q-${q.k}">${esc(q.label)}${q.req ? '<span class="req">必須</span>' : ''}</label>
+           ${q.hint ? `<div class="hint">${esc(q.hint)}</div>` : ''}
+           ${q.cat ? `<div class="chips" id="q-${q.k}">${CATEGORIES.map(c => `<label><input type="checkbox" value="${esc(c)}" ${[].concat(p[q.k] || []).includes(c) ? 'checked' : ''}><span>${esc(c)}</span></label>`).join('')}</div>`
+             : q.yen ? `<div class="yen"><input type="text" inputmode="numeric" id="q-${q.k}" value="${esc(p[q.k] ?? '')}"></div>`
+             : q.date ? `<input type="date" id="q-${q.k}" value="${esc(p[q.k] || '')}">`
+             : q.pick ? `<div class="pick-sel" id="pick-sel"></div>
+                 <div class="pick-box"><input type="text" id="pick-in" placeholder="${MEMBERS.length ? '名前を打って選ぶ（例：やまだ）' : '読みこみ中…'}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="pick-list"><ul class="pick-list" id="pick-list" role="listbox"></ul></div>
+                 <div class="pick-other"><div class="hint">Slack にいない人（法人の外の人など）は、ここに書いてね</div><textarea id="q-${q.k}" style="min-height:60px">${esc(p[q.k] || '')}</textarea></div>`
+             : q.one ? `<input type="text" id="q-${q.k}" value="${esc(p[q.k] || '')}" maxlength="200">`
+             : `<textarea id="q-${q.k}">${esc(p[q.k] || '')}</textarea>`}</div>`).join('')}
+      <div class="sticky-foot"><button class="btn primary wide" type="submit" id="f-send">${id ? '直した内容を保存' : '起案する'}</button></div>
+    </form>`;
+  const read = () => {
+    const d = {};
+    FIELDS.forEach(k => d[k] = k === 'カテゴリ' ? [...$('q-' + k).querySelectorAll('input:checked')].map(x => x.value) : $('q-' + k).value.trim());
+    d.協力者 = picked.map(h => h.id);
+    d.協力者名 = picked;   // 書きかけを残すときに名前も残す（サーバーには ID だけが意味をもつ）
+    return d;
+  };
+  // 協力する人を選ぶ
+  let picked = [].concat(p.協力者 || p.協力者名 || []).filter(h => h && h.id);
+  const paintPicked = () => {
+    $('pick-sel').innerHTML = picked.map(h => `<button type="button" data-rm="${esc(h.id)}" aria-label="${esc(h.name)} を外す">${esc(h.name)}<b>×</b></button>`).join('');
+  };
+  const drop = (show) => {
+    const q = $('pick-in').value.trim().toLowerCase().replace(/\s/g, '');
+    const hits = !show || !q ? [] : MEMBERS.filter(m => !picked.some(h => h.id === m.id) && (m.name + (m.kana || '')).toLowerCase().replace(/\s/g, '').includes(q)).slice(0, 8);
+    $('pick-list').innerHTML = !show || !q ? '' : hits.length ? hits.map((m, i) => `<li role="option" data-id="${esc(m.id)}" class="${i ? '' : 'on'}">${esc(m.name)}</li>`).join('') : '<li class="none">見つかりません（下の欄に書いてね）</li>';
+    $('pick-in').setAttribute('aria-expanded', hits.length ? 'true' : 'false');
+  };
+  const add = id => {
+    const m = MEMBERS.find(x => x.id === id); if (!m) return;
+    picked.push({ id: m.id, name: m.name }); $('pick-in').value = ''; drop(false); paintPicked();
+    main.querySelector('form').oninput?.(); $('pick-in').focus();
+  };
+  paintPicked();
+  $('pick-sel').onclick = e => { const b = e.target.closest('[data-rm]'); if (!b) return; picked = picked.filter(h => h.id !== b.dataset.rm); paintPicked(); main.querySelector('form').oninput?.(); };
+  $('pick-list').onmousedown = e => { const li = e.target.closest('[data-id]'); if (li) { e.preventDefault(); add(li.dataset.id); } };
+  $('pick-in').oninput = e => { e.stopPropagation(); drop(true); };
+  $('pick-in').onblur = () => setTimeout(() => drop(false), 100);
+  $('pick-in').onkeydown = e => {
+    const lis = [...$('pick-list').querySelectorAll('[data-id]')]; const i = lis.findIndex(x => x.classList.contains('on'));
+    if (e.key === 'Enter') { e.preventDefault(); if (lis[i]) add(lis[i].dataset.id); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!lis.length) return; lis.forEach(x => x.classList.remove('on')); lis[(i + (e.key === 'ArrowDown' ? 1 : -1) + lis.length) % lis.length].classList.add('on'); }
+    else if (e.key === 'Backspace' && !e.target.value && picked.length) { picked.pop(); paintPicked(); }
+    else if (e.key === 'Escape') drop(false);
+  };
+  loadMembers().then(() => { $('pick-in') && ($('pick-in').placeholder = MEMBERS.length ? '名前を打って選ぶ（例：やまだ）' : 'いまは選べません。下の欄に書いてね'); });
+  if (!id) main.querySelector('form').oninput = () => localStorage.setItem(DRAFT, JSON.stringify(read())); // 書きかけを残す
+  $('form').onsubmit = async e => {
+    e.preventDefault();
+    const d = read();
+    if (!d.題名 || !d.意思) { toast(REASONS.need_title, true); $(d.題名 ? 'q-意思' : 'q-題名').focus(); return; }
+    if (d.予定金額 && !/^[\d０-９,，]+$/.test(d.予定金額.replace(/円/g, ''))) { toast('必要経費の合計は数字だけで書いてください', true); $('q-予定金額').focus(); return; }
+    if (!id && !confirm('起案します。Slack のチャンネルに題名と意思が流れます。よいですか？')) return;
+    $('f-send').disabled = true;
+    const r = id ? await api('update', { id, data: d }) : await api('create', { data: d });
+    $('f-send').disabled = false;
+    if (!r.ok) return toast(why(r), true);
+    if (!id) localStorage.removeItem(DRAFT);
+    toast(id ? '保存しました' : '起案しました');
+    location.hash = `#/p/${encodeURIComponent(id || r.id)}`;
+  };
+}
+
+/* ================= 見本（このPCで「見本で入る」ときだけ。架空のデータ・サーバーには送らない） ================= */
+const Demo = (() => {
+  const H = 3600e3, now = Date.now();
+  const P = [
+    { id: 'demo1', 題名: '畑のコンポスト小屋をつくりたい', 起案者: '見本 太郎', 所属: 'ボヤージュ', 自分: true, 起案日時: new Date(now - 60 * H).toISOString(),
+      影響を受ける人: '給食・弁当の担当、畑に出るメンバー', 協力者: [{ id: 'UDEMO2', name: '見本 花子' }], 協力する人: '近所の工務店さん', 意思: '来年3月までに、畑の横に生ごみのコンポスト小屋を建てたい',
+      理由: '給食と弁当の生ごみが毎日出ていて、捨てるだけになっているのがもったいないと感じた', why: '循環する暮らしを、事業所の仕事として体験できる',
+      詳しい説明: '2m×4mの小屋。骨組み以外は廃材を使う', スケジュール: '1月 設計／2月 材料集め／3月 建てる', 必要経費: '骨組みの木材など', 予定金額: 200000, 効果: '生ごみが堆肥になって畑に戻る', 期日: '2027-03-31', カテゴリ: ['設備・環境', '食・生産'] },
+    { id: 'demo2', 題名: '月1回のピザの日を全事業所でやりたい', 起案者: '見本 花子', 所属: 'サヴァ', 自分: false, 起案日時: new Date(now - 5 * H).toISOString(),
+      意思: '来月から月1回、全事業所でお昼にピザを食べる日をつくりたい', 理由: 'ほかの事業所のメンバーと話すきっかけがほしい', 期日: '2027-01-31', 予定金額: 30000, カテゴリ: ['イベント', '食・生産'] },
+    { id: 'demo3', 題名: '会議の資料を前日までに共有する', 起案者: '見本 次郎', 所属: '総務経理', 自分: false, 起案日時: new Date(now - 20 * 24 * H).toISOString(),
+      意思: '会議の資料は前日の17時までに共有する', 決定: '修正して実行する', 決定の内容: '前日の正午まで、に修正して1月から', 決定日時: new Date(now - 17 * 24 * H).toISOString(), 予定金額: 0, 実際金額: 0, 報告: '資料が前日にそろうようになった', 報告日時: new Date(now - 3 * 24 * H).toISOString(), カテゴリ: ['仕組み・業務改善'] },
+    { id: 'demo0', 題名: '畑に雨水タンクを置く', 起案者: '見本 花子', 所属: 'ケール', 自分: false, 起案日時: '2026-06-10T10:00:00+09:00',
+      意思: '夏までに雨水タンクを2つ置く', 決定: '実行する', 決定日時: '2026-06-15T10:00:00+09:00', 予定金額: 40000, 実際金額: 36500, 報告: '水やりが楽になった', 報告日時: '2026-08-01T10:00:00+09:00', カテゴリ: ['設備・環境'] },
+  ];
+  P.forEach(p => { p.助言締切 = new Date(new Date(p.起案日時).getTime() + CONFIG.HOURS * H).toISOString(); p.期日 = p.助言締切; p.直せる = p.自分; });
+  const A = [
+    { id: 'a1', 提案id: 'demo1', 名前: '見本 花子', 所属: 'ケール', 本文: '屋根の雨水をためるタンクもつけると、畑の水やりに使えそう！', 日時: new Date(now - 50 * H).toISOString(), 出どころ: 'アプリ' },
+    { id: 'a2', 提案id: 'demo1', 名前: '見本 次郎', 所属: '総務経理', 本文: '廃材をもらうときは、受け取りの記録を残しておいてね。', 日時: new Date(now - 30 * H).toISOString(), 出どころ: 'Slack' },
+  ];
+  const state = p => !p.決定 ? (Date.now() < new Date(p.助言締切) ? '助言募集中' : '決定待ち') : p.決定 === '再検討する' ? '再検討中' : p.決定 === '実行しない' ? '見送り' : p.報告 ? '報告済み' : '実行中';
+  const wait = v => new Promise(r => setTimeout(() => r(v), 250));
+  return {
+    call(action, b) {
+      const p = P.find(x => x.id === b.id);
+      if (action === 'members') return wait({ ok: true, members: [['UDEMO1', '見本 太郎'], ['UDEMO2', '見本 花子'], ['UDEMO3', '見本 次郎'], ['UDEMO4', '見本 さくら'], ['UDEMO5', '見本 一郎']].map(([id, name]) => ({ id, name })) });
+      const helpers = ids => [].concat(ids || []).map(id => ({ id, name: { UDEMO1: '見本 太郎', UDEMO2: '見本 花子', UDEMO3: '見本 次郎', UDEMO4: '見本 さくら', UDEMO5: '見本 一郎' }[id] })).filter(h => h.name);
+      if (b.data) { b = { ...b, data: { ...b.data, 協力者: helpers(b.data.協力者) } }; delete b.data.協力者名; }
+      if (action === 'meta') return wait({ ok: true, categories: CATEGORIES, me: { name: '見本 太郎', admin: true, stats: true } });
+      if (action === 'stats') return wait({ ok: true, items: P.map(x => ({ ...x, 状態: state(x) })) });
+      if (action === 'editAdvice' || action === 'deleteAdvice') { const a = A.find(x => x.id === b.adviceId); if (!a) return wait({ ok: false, reason: 'not_found' }); if (action === 'editAdvice') { a.本文 = b.text; a.直した = true; } else A.splice(A.indexOf(a), 1); return wait({ ok: true }); }
+      if (action === 'list') return wait({ ok: true, items: P.map(x => ({ ...x, 状態: state(x), 助言数: A.filter(a => a.提案id === x.id).length })) });
+      if (action === 'get') return wait(p ? { ok: true, item: { ...p, 状態: state(p) }, advice: A.filter(a => a.提案id === p.id).map(a => ({ ...a, 直せる: a.出どころ === 'アプリ' })) } : { ok: false, reason: 'not_found' });
+      if (action === 'create') { const n = { id: 'demo' + (P.length + 1), ...b.data, 予定金額: b.data.予定金額 === '' ? null : Number(String(b.data.予定金額).replace(/[,円]/g, '')), 起案者: '見本 太郎', 所属: 'ボヤージュ', 自分: true, 直せる: true, 起案日時: new Date().toISOString() }; n.助言締切 = new Date(Date.now() + CONFIG.HOURS * H).toISOString(); n.期日 = n.助言締切; P.unshift(n); return wait({ ok: true, id: n.id }); }
+      if (!p) return wait({ ok: false, reason: 'not_found' });
+      const norm = d => ({ ...d, 予定金額: d.予定金額 === '' || d.予定金額 == null ? null : Number(String(d.予定金額).replace(/[,円]/g, '')) });
+      if (action === 'update') { Object.assign(p, norm(b.data)); return wait({ ok: true }); }
+      if (action === 'advise') { A.push({ id: 'a' + Date.now(), 提案id: p.id, 名前: '見本 太郎', 所属: 'ボヤージュ', 本文: b.text, 日時: new Date().toISOString(), 出どころ: 'アプリ', 自分: true }); return wait({ ok: true }); }
+      if (action === 'decide') { if (state(p) === '助言募集中') return wait({ ok: false, reason: 'too_early' }); Object.assign(p, { 決定: b.decision, 決定の内容: b.note, 決定日時: new Date().toISOString() }); return wait({ ok: true }); }
+      if (action === 'report') { Object.assign(p, { 報告: b.text, 実際金額: b.amount === '' ? null : Number(String(b.amount).replace(/[,円]/g, '')), 報告日時: new Date().toISOString() }); return wait({ ok: true }); }
+      return wait({ ok: false, reason: 'server_error' });
+    },
+  };
+})();
+
+/* ================= はじめに ================= */
+SoukeikaiGate.ready.then(async u => {
+  isDemo = !!(u && u.demo);
+  const m = await api('meta');
+  if (m.ok) { if (m.categories && m.categories.length) CATEGORIES = m.categories; ME = m.me || ME; }
+  window.addEventListener('hashchange', route);
+  route();
+});
+</script>
+</body>
+</html>

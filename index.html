@@ -157,6 +157,13 @@
   .adv .ops button.del { color: #8d2f27; }
   .adv .edited { font-size: 11px; color: var(--faint); }
   .top-links { display: flex; justify-content: flex-end; margin-top: 10px; }
+  .guide { padding: 14px 18px 16px; font-size: 14px; line-height: 1.8; }
+  .guide p { margin: 6px 0; }
+  .guide ul, .guide ol { margin: 4px 0 6px; padding-left: 1.3em; }
+  .guide li { margin: 3px 0; }
+  .g-tag { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 10px; margin-top: 10px; }
+  .g-tag.good { color: var(--s-open); background: var(--s-open-bg); }
+  .g-tag.ng { color: #a23b3b; background: #fbeaea; }
   .top-links a { font-size: 13px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 2px; }
 
   /* 統計 */
@@ -295,6 +302,7 @@ function route() {
   window.scrollTo(0, 0);
   if (h === 'new') return showForm(null);
   if (h === 'stats') return showStats();
+  if (h === 'guide') return showGuide();
   if (m && m[2]) return showForm(m[1]);
   if (m) return showDetail(m[1]);
   return showList();
@@ -303,6 +311,38 @@ function setBar(title, backHref) {
   $('bar-ttl').innerHTML = esc(title) + (isDemo ? '<span class="demo-tag">見本</span>' : '');
   $('back').href = backHref;
   document.title = (title === '助言プロセス' ? '' : title + '｜') + '助言プロセス｜蒼渓会';
+}
+
+/* ---------- きまり ----------
+   参考：『DXO』の「RINGO プロセス」。本の文をそのまま写さず、蒼渓会の言葉で短くまとめたもの */
+const GUIDE = [
+  { h: '助言プロセスとは', p: ['ひとりの「やりたい」から始めて、関わる人から助言をもらい、起案した人が自分で決めるしくみです。指示や承認を待たずに、いちばん近くで感じている人が動けるようにします。'],
+    steps: ['起案する（意思を出す）', '助言をもらう（48時間・平日だけで数えます）', '起案した人が意思決定する', '実行したら、結果を報告する'] },
+  { h: '意思と助言のちがい', p: ['意思は「私は〜したい」という想いを、具体的なやり方にしたもの。助言は、そのやり方をもっとよくするための別の案や、気をつけてほしいことです。', 'どちらが上ということはありません。自分の言葉が「意思」なのか「助言」なのかを意識すると、話し合いが前に進みやすくなります。'] },
+  { h: '起案するとき', good: ['影響を受ける人：だれに関わることか', '意思：何をしたいかを短く', '理由：そう思うまでに考えたこと', 'くわしい説明：いつ・どこで・だれと・何を・どうやって', 'つながり：法人や事業所の大切にしていることと、どうつながるか', '手伝ってほしいこと：お金や手続きなど'],
+    ng: ['ほかの人の行動をしばったり、命令したりする内容', 'いま担っている役割を、一方的にやめる内容', '決められた範囲をこえるお金が必要な内容'] },
+  { h: '助言するとき', good: ['よく分からないところは、先に質問してから意見を書く', '「私は〜と思います」と、自分を主語にして、理由もそえる',
+      '例）提案「私は〜するともっとよくなると思います」／お願い「〜も考えてもらえるとうれしいです」／気持ち「〜のところが少し心配です」／応援「〜に共感するので、一緒にやりたいです」'],
+    ng: ['「やっていいよ」「やめて」のような、許可や指示', '「失敗したら、だれが責任をとるの？」のような、責任の話', '起案した人を責めたり、人柄を否定したりする言葉'] },
+  { h: '意思決定するとき', good: ['もらった助言をまじめに受け止める（全部を受け入れることではありません）', '4つから選んで伝える：実行する／修正して実行する／再検討する／実行しない', '実行したら、結果を報告する（アプリからお知らせが届きます）'],
+    ng: ['決まったあとで、納得できないからと取り消しを求めること', '実行してうまくいかなかったとき、原因や責任を追いつめること'], ngLabel: '決まったあとに、しないこと' },
+];
+function showGuide() {
+  setBar('きまり', '#/');
+  const li = a => a.map(x => `<li>${esc(x)}</li>`).join('');
+  $('main').innerHTML = `
+    <div class="h1">助言プロセスのきまり</div>
+    <div class="lead">「目安」はこうすると進めやすいこと。「しないこと」は、みんなが安心して意思を出せるように必ず守ることです。</div>
+    ${GUIDE.map(g => `
+      <div class="sec-label">${esc(g.h)}</div>
+      <div class="card guide">
+        ${(g.p || []).map(t => `<p>${esc(t)}</p>`).join('')}
+        ${g.steps ? `<ol class="g-steps">${li(g.steps)}</ol>` : ''}
+        ${g.good ? `<div class="g-tag good">目安</div><ul>${li(g.good)}</ul>` : ''}
+        ${g.ng ? `<div class="g-tag ng">${esc(g.ngLabel || 'しないこと')}</div><ul>${li(g.ng)}</ul>` : ''}
+      </div>`).join('')}
+    <p class="small" style="margin:18px 4px 0">参考：『DXO』の「RINGO プロセス」をもとに、蒼渓会の言葉でまとめました。</p>
+    <div class="link-row"><a class="btn primary" href="#/new">起案する</a><a class="btn sub" href="#/">一覧にもどる</a></div>`;
 }
 
 /* ---------- 一覧 ---------- */
@@ -320,7 +360,7 @@ async function showList() {
     main.innerHTML = `
       <div class="h1">助言プロセス</div>
       <div class="lead">提案して、助言をもらって、自分で決める。</div>
-      ${ME.stats ? `<div class="top-links" style="margin-top:-8px;margin-bottom:8px"><a href="#/stats"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>統計を見る</a></div>` : ''}
+      <div class="top-links" style="margin-top:-8px;margin-bottom:8px;gap:18px"><a href="#/guide"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5M8 7h7"/></svg>きまりを読む</a>${ME.stats ? `<a href="#/stats"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>統計を見る</a>` : ''}</div>
       <a class="btn primary wide" href="#/new">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>起案する</a>
       <div class="seg" role="tablist">${FILTERS.map(x => `<button role="tab" data-f="${x.k}" class="${x.k === filter ? 'on' : ''}">${x.label}<span class="n">${items.filter(x.test).length}</span></button>`).join('')}</div>
@@ -388,7 +428,7 @@ async function showDetail(id) {
     </div>
     <div class="compose">
       <textarea id="adv-text" placeholder="助言を書く（Slack のスレッドにも流れます）"></textarea>
-      <div class="row"><button class="btn primary" id="adv-send">助言を送る</button></div>
+      <div class="row"><a href="#/guide" class="small" style="margin-right:auto;font-weight:700">助言のしかた</a><button class="btn primary" id="adv-send">助言を送る</button></div>
     </div>
 
     ${p.決定 && p.直せる ? reportBox(p) : p.報告 ? reportView(p) : ''}
@@ -594,7 +634,7 @@ async function showForm(id) {
     try { p = JSON.parse(localStorage.getItem(DRAFT) || '{}'); } catch (e) { p = {}; }
   }
   main.innerHTML = `
-    ${id ? '' : `<div class="lead" style="margin-top:0">起案すると Slack の #a0-03-助言プロセス に題名と意思が流れて、${CONFIG.HOURS} 時間（平日だけで数えます）の助言の募集が始まります。期日（意思決定の日時）は、起案から ${CONFIG.HOURS} 時間後が「○日の何時まで」で自動で入ります。起案者の名前と所属は名簿から入ります。</div>`}
+    ${id ? '' : `<div class="lead" style="margin-top:0">起案すると Slack の #a0-03-助言プロセス に題名と意思が流れて、${CONFIG.HOURS} 時間（平日だけで数えます）の助言の募集が始まります。期日（意思決定の日時）は、起案から ${CONFIG.HOURS} 時間後が「○日の何時まで」で自動で入ります。起案者の名前と所属は名簿から入ります。<a href="#/guide" style="font-weight:700">起案のきまりを読む</a></div>`}
     <form id="form" novalidate>
       ${QUESTIONS.map(q => q.group ? `<div class="q-group">${esc(q.group)}${q.hint ? `<div class="small" style="font-weight:400;letter-spacing:0;margin-top:2px">${esc(q.hint)}</div>` : ''}</div>`
         : `<div class="q"><label for="q-${q.k}">${esc(q.label)}${q.req ? '<span class="req">必須</span>' : ''}</label>

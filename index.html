@@ -219,7 +219,7 @@ const QUESTIONS = [
   { k: 'カテゴリ', label: 'カテゴリ', cat: true, hint: 'あてはまるものを選んでね（いくつでも）。統計で「どんな話題が多かったか」を見るのに使います' },
   { group: '関係者', hint: '影響を受ける人・協力する人' },
   { k: '影響を受ける人', label: '影響を受ける人' },
-  { k: '協力する人', label: '協力する人', pick: true, hint: '名前を打って選ぶと、Slack でその人にメンション（＠）がつきます。起案のときと、意思決定のときにお知らせが届きます' },
+  { k: '協力する人', label: '協力する人', pick: true, hint: '起案者は1人（ログインした人）です。一緒に起案する人（連名）は、ここに入れてください。名前を打って選ぶと、Slack でその人にメンション（＠）がつきます。起案のときと、意思決定のときにお知らせが届きます' },
   { group: '意思と理由' },
   { k: '意思', label: '意思', req: true, hint: 'いつ、何を、どうしたい（簡潔に）' },
   { k: '理由', label: '理由', hint: 'その意思をもったプロセス（課題に感じた経緯や、意思が生まれた背景）' },
@@ -233,9 +233,10 @@ const QUESTIONS = [
 ];
 const FIELDS = QUESTIONS.filter(q => q.k).map(q => q.k);
 const STEPS = ['起案', '助言', '意思決定', '結果の報告'];
-const ST_CLASS = { 助言募集中: 'open', 決定待ち: 'wait', 実行中: 'run', 再検討中: 'wait', 見送り: 'done', 報告なし: 'done', 報告済み: 'done' };
+const ST_CLASS = { 助言募集中: 'open', 決定待ち: 'wait', 実行中: 'run', 再検討中: 'wait', 見送り: 'done', 報告なし: 'done', 決定なし: 'done', 報告済み: 'done' };
 const FILTERS = [
-  { k: 'active', label: '進行中', test: i => ['助言募集中', '決定待ち', '実行中', '再検討中'].includes(i.状態) },
+  // フォームからの引っ越し分は「進行中」に入れない（「すべて」で見える）
+  { k: 'active', label: '進行中', test: i => !i.取り込み && ['助言募集中', '決定待ち', '実行中', '再検討中'].includes(i.状態) },
   { k: 'open', label: '助言募集中', test: i => i.状態 === '助言募集中' },
   { k: 'mine', label: '自分の起案', test: i => i.自分 },
   { k: 'all', label: 'すべて', test: () => true },
@@ -348,12 +349,14 @@ async function showDetail(id) {
   if (!r.ok) { main.innerHTML = `<div class="empty">${esc(why(r))}</div>`; return; }
   const p = r.item, adv = r.advice;
   setBar(p.題名 || '提案', '#/');
-  const stepNow = { 助言募集中: 1, 決定待ち: 2, 再検討中: 2, 実行中: 3, 見送り: 4, 報告なし: 3, 報告済み: 4 }[p.状態] ?? 1;
+  const stepNow = { 助言募集中: 1, 決定待ち: 2, 再検討中: 2, 実行中: 3, 見送り: 4, 報告なし: 3, 決定なし: 2, 報告済み: 4 }[p.状態] ?? 1;
   const left = leftText(p.助言締切);
 
   let action = '';
   if (p.状態 === '助言募集中') {
     action = `<div class="notice open">助言を募集中です。<b>${fmtTime(p.助言締切)}</b> まで（土日・祝日はふくめません）。<br>${p.自分 ? 'この時間がたつと、意思決定できるようになります（Slack の DM でもお知らせします）。' : '気づいたこと・心配なこと・応援を、下の「助言」に書いてください。'}</div>`;
+  } else if (p.状態 === '決定なし' && p.直せる) {
+    action = decideBox(p, 'フォームのころの提案で、意思決定がまだ書かれていません。決めたら、ここで記録できます。');
   } else if (p.状態 === '決定待ち' && p.直せる) {
     action = decideBox(p, '助言の時間がたちました。もらった助言をふまえて、意思決定をしてください。');
   } else if (p.状態 === '決定待ち') {
@@ -519,7 +522,16 @@ async function showStats() {
     const group = (keyFn) => { const m = new Map(); list.forEach(i => [].concat(keyFn(i)).forEach(k => { k = k || '（なし）'; if (!m.has(k)) m.set(k, []); m.get(k).push(i); })); return [...m].sort((a, b) => b[1].length - a[1].length); };
     const maxN = g => Math.max(1, ...g.map(([, a]) => a.length));
     const bars = (g, extra) => { const mx = maxN(g); return g.map(([k, a]) => `<tr><td>${esc(k)}</td><td>${a.length}件</td>${extra ? extra(a) : ''}<td class="bar-cell"><div class="hbar" style="width:${a.length / mx * 100}%"></div></td></tr>`).join(''); };
-    const byDept = group(i => i.所属), byCat = group(i => i.カテゴリ && i.カテゴリ.length ? i.カテゴリ : 'カテゴリなし'), byDec = group(i => i.決定 || '（まだ決めていない）'), byWho = group(i => i.起案者);
+    const byDept = group(i => i.所属), byCat = group(i => i.カテゴリ && i.カテゴリ.length ? i.カテゴリ : 'カテゴリなし'), byDec = group(i => i.決定 || '（まだ決めていない）'), byWho = (() => {
+      // 名前のスペース（全角・半角・なし）がちがうだけなら同じ人として数える。表示はいちばん多い書き方
+      const m = new Map();
+      list.forEach(i => {
+        const shown = String(i.起案者 || '').trim().replace(/[\s\u3000]+/g, ' ') || '（なし）', key = shown.replace(/ /g, '');
+        if (!m.has(key)) m.set(key, { a: [], names: {} });
+        const e = m.get(key); e.a.push(i); e.names[shown] = (e.names[shown] || 0) + 1;
+      });
+      return [...m.values()].map(e => [Object.entries(e.names).sort((x, y) => y[1] - x[1] || y[0].length - x[0].length)[0][0], e.a]).sort((a, b) => b[1].length - a[1].length);
+    })();
     const months = statMode === 'fy' ? [4,5,6,7,8,9,10,11,12,1,2,3] : [1,2,3,4,5,6,7,8,9,10,11,12];
     const mc = months.map(m => list.filter(i => i.d.getMonth() + 1 === m).length), mmax = Math.max(1, ...mc);
     const label = v => statMode === 'fy' ? `${v}年度` : `${v}年`;
@@ -670,7 +682,7 @@ const Demo = (() => {
     { id: 'a1', 提案id: 'demo1', 名前: '見本 花子', 所属: 'ケール', 本文: '屋根の雨水をためるタンクもつけると、畑の水やりに使えそう！', 日時: new Date(now - 50 * H).toISOString(), 出どころ: 'アプリ' },
     { id: 'a2', 提案id: 'demo1', 名前: '見本 次郎', 所属: '総務経理', 本文: '廃材をもらうときは、受け取りの記録を残しておいてね。', 日時: new Date(now - 30 * H).toISOString(), 出どころ: 'Slack' },
   ];
-  const state = p => !p.決定 ? (Date.now() < new Date(p.助言締切) ? '助言募集中' : '決定待ち') : p.決定 === '再検討する' ? '再検討中' : p.決定 === '実行しない' ? '見送り' : p.報告 ? '報告済み' : p.取り込み ? '報告なし' : '実行中';
+  const state = p => !p.決定 ? p.取り込み ? '決定なし' : (Date.now() < new Date(p.助言締切) ? '助言募集中' : '決定待ち') : p.決定 === '再検討する' ? '再検討中' : p.決定 === '実行しない' ? '見送り' : p.報告 ? '報告済み' : p.取り込み ? '報告なし' : '実行中';
   const wait = v => new Promise(r => setTimeout(() => r(v), 250));
   return {
     call(action, b) {

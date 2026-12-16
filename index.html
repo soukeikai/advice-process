@@ -310,7 +310,7 @@ const stBadge = s => `<span class="st ${ST_CLASS[s] || 'done'}">${esc(s)}</span>
 
 /* ================= サーバーとのやりとり ================= */
 let isDemo = false;
-async function api(action, body = {}) {
+let api = async function (action, body = {}) {
   if (isDemo) return Demo.call(action, body);
   if (!CONFIG.API_URL) return { ok: false, reason: 'no_api' };
   const credential = SoukeikaiGate.credential();
@@ -320,6 +320,31 @@ async function api(action, body = {}) {
     if (!res.ok) throw new Error('http ' + res.status);
     return await res.json();
   } catch (e) { return { ok: false, reason: 'network' }; }
+}
+/* ---------- すぐ出す：前に読んだ中身をまず出して、裏で読み直して差しかえる ----------
+   覚えるのはこのタブのあいだだけ（sessionStorage。タブを閉じると消える）。書きこんだら全部忘れて読み直す */
+const CACHE_KEY = 'ap-cache';
+let CACHE = {};
+try { CACHE = JSON.parse(sessionStorage.getItem(CACHE_KEY) || '{}'); } catch (e) { CACHE = {}; }
+const WRITES = ['create', 'update', 'advise', 'decide', 'report', 'editAdvice', 'deleteAdvice', 'setBudget'];
+function cachePut(k, v) { CACHE[k] = v; try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(CACHE)); } catch (e) { CACHE = { [k]: v }; try { sessionStorage.setItem(CACHE_KEY, JSON.stringify(CACHE)); } catch (er) {} } }
+function cacheClear() { const who = CACHE._who; CACHE = {}; try { sessionStorage.removeItem(CACHE_KEY); } catch (e) {} if (who != null) cachePut('_who', who); }
+const apiRaw = api;
+api = async (action, body = {}) => { const r = await apiRaw(action, body); if (WRITES.includes(action) && r.ok) cacheClear(); return r; };
+// 入力のとちゅう（書きかけ・カーソルがある）なら、差しかえない
+const typing = () => [...$('main').querySelectorAll('textarea, input:not([type=checkbox]):not([type=radio])')].some(x => x.value || x === document.activeElement);
+async function load(action, body, render, quick) {
+  const k = action + JSON.stringify(body || {}), hash = location.hash, old = CACHE[k];
+  if (old) render(old);
+  else if (quick) quick();
+  else $('main').innerHTML = '<div class="loading">読みこみ中…</div>';
+  const r = await api(action, body);
+  if (location.hash !== hash) { if (r.ok) cachePut(k, r); return; }   // もう別の画面にいる
+  if (!r.ok) { if (!old) $('main').innerHTML = `<div class="empty">${esc(why(r))}</div>`; return; }
+  cachePut(k, r);
+  if (old && JSON.stringify(old) === JSON.stringify(r)) return;   // 変わっていない
+  if (old && typing()) return;
+  const y = window.scrollY; render(r); if (old) window.scrollTo(0, y);
 }
 const why = r => REASONS[r && r.reason] || REASONS.server_error;
 
@@ -421,12 +446,12 @@ function shareText(p) {
   return sh.map((x, k) => `${x.name}${even ? '' : `（割合 ${x.w || 0}）`}${p.予定金額 ? ` ${yen0(parts[k])}` : ''}`).join('、') + (even ? '（均等に割る）' : '');
 }
 let budTerm = null;
-async function showBudget() {
+function showBudget() {
   setBar('事業活動推進費', '#/');
+  return load('budget', {}, renderBudget);
+}
+function renderBudget(r) {
   const main = $('main');
-  main.innerHTML = '<div class="loading">読みこみ中…</div>';
-  const r = await api('budget');
-  if (!r.ok) { main.innerHTML = `<div class="empty">${esc(why(r))}</div>`; return; }
   const draw = () => {
     const now = termOf(new Date());
     const terms = [...new Set([now, ...r.budgets.map(b => b.期), ...r.items.map(i => termOf(i.決定日時 || i.起案日時))].filter(Boolean))].sort().reverse();
@@ -494,12 +519,14 @@ async function showBudget() {
 
 /* ---------- 一覧 ---------- */
 let filter = sessionStorage.getItem('ap-filter') || 'active';
-async function showList() {
+function showList() {
   setBar('助言プロセス', CONFIG.PORTAL_URL);
+  return load('list', {}, renderList);
+}
+function renderList(r) {
   const main = $('main');
-  main.innerHTML = '<div class="loading">読みこみ中…</div>';
-  const r = await api('list');
-  if (!r.ok) { main.innerHTML = `<div class="empty">${esc(why(r))}</div>`; return; }
+  if (r.me) ME = r.me;
+  if (r.categories && r.categories.length) CATEGORIES = r.categories;
   const items = r.items;
   const draw = () => {
     const f = FILTERS.find(x => x.k === filter) || FILTERS[0];
@@ -528,12 +555,15 @@ function itemRow(i) {
 }
 
 /* ---------- 詳細 ---------- */
-async function showDetail(id) {
+function showDetail(id) {
   setBar('提案', '#/');
+  // まだ開いたことがない提案は、一覧で持っている題名・状態をすぐ出して、中身はあとから
+  const li = (CACHE['list{}'] && CACHE['list{}'].items || []).find(x => x.id === id);
+  const quick = li ? () => { setBar(li.題名 || '提案', '#/'); $('main').innerHTML = `<div class="d-head">${stBadge(li.状態)}<div class="ttl">${esc(li.題名)}</div><div class="small">${esc(li.起案者)}${li.所属 ? '・' + esc(li.所属) : ''}</div></div><div class="loading">中身を読みこみ中…</div>`; } : null;
+  return load('get', { id }, r => renderDetail(id, r), quick);
+}
+function renderDetail(id, r) {
   const main = $('main');
-  main.innerHTML = '<div class="loading">読みこみ中…</div>';
-  const r = await api('get', { id });
-  if (!r.ok) { main.innerHTML = `<div class="empty">${esc(why(r))}</div>`; return; }
   const p = r.item, adv = r.advice;
   setBar(p.題名 || '提案', '#/');
   const stepNow = { 助言募集中: 1, 決定待ち: 2, 再検討中: 2, 実行中: 3, 見送り: 4, 報告なし: 3, 決定なし: 2, 報告済み: 4 }[p.状態] ?? 1;
@@ -691,12 +721,12 @@ function reportBox(p) {
 /* ---------- 統計（見られる権限の人だけ） ---------- */
 const fy = d => d.getMonth() >= 3 ? d.getFullYear() : d.getFullYear() - 1;   // 年度は4月はじまり
 let statMode = 'fy', statVal = null;
-async function showStats() {
+function showStats() {
   setBar('統計', '#/');
+  return load('stats', {}, renderStats);
+}
+function renderStats(r) {
   const main = $('main');
-  main.innerHTML = '<div class="loading">読みこみ中…</div>';
-  const r = await api('stats');
-  if (!r.ok) { main.innerHTML = `<div class="empty">${esc(why(r))}</div>`; return; }
   const all = r.items.map(i => ({ ...i, d: new Date(i.起案日時) })).filter(i => !isNaN(i.d));
   const keyOf = i => statMode === 'fy' ? fy(i.d) : i.d.getFullYear();
   const draw = () => {
@@ -925,7 +955,7 @@ const Demo = (() => {
       if (action === 'setBudget') { const d = b.data, n = d.金額 === '' ? null : Number(d.金額); const e = BUD.find(x => x.期 === d.期 && x.所属 === d.所属); if (e) Object.assign(e, { 金額: n, メモ: d.メモ }); else BUD.push({ 期: d.期, 所属: d.所属, 金額: n, メモ: d.メモ }); return wait({ ok: true }); }
       if (action === 'stats') return wait({ ok: true, items: P.map(x => ({ ...x, 状態: state(x) })) });
       if (action === 'editAdvice' || action === 'deleteAdvice') { const a = A.find(x => x.id === b.adviceId); if (!a) return wait({ ok: false, reason: 'not_found' }); if (action === 'editAdvice') { a.本文 = b.text; a.直した = true; } else A.splice(A.indexOf(a), 1); return wait({ ok: true }); }
-      if (action === 'list') return wait({ ok: true, items: P.map(x => ({ ...x, 状態: state(x), 助言数: A.filter(a => a.提案id === x.id).length })) });
+      if (action === 'list') return wait({ ok: true, me: { name: '見本 太郎', dept: 'ボヤージュ', admin: true, stats: true }, categories: CATEGORIES, items: P.map(x => ({ ...x, 状態: state(x), 助言数: A.filter(a => a.提案id === x.id).length })) });
       if (action === 'get') return wait(p ? { ok: true, item: { ...p, 状態: state(p) }, advice: A.filter(a => a.提案id === p.id).map(a => ({ ...a, 直せる: a.出どころ === 'アプリ' })) } : { ok: false, reason: 'not_found' });
       if (action === 'create') { const n = { id: 'demo' + (P.length + 1), ...b.data, 予定金額: b.data.予定金額 === '' ? null : Number(String(b.data.予定金額).replace(/[,円]/g, '')), 起案者: '見本 太郎', 所属: 'ボヤージュ', 自分: true, 直せる: true, 起案日時: new Date().toISOString() }; n.助言締切 = new Date(Date.now() + CONFIG.HOURS * H).toISOString(); n.期日 = n.助言締切; P.unshift(n); return wait({ ok: true, id: n.id }); }
       if (!p) return wait({ ok: false, reason: 'not_found' });
@@ -942,9 +972,17 @@ const Demo = (() => {
 /* ================= はじめに ================= */
 SoukeikaiGate.ready.then(async u => {
   isDemo = !!(u && u.demo);
-  const m = await api('meta');
-  if (m.ok) { if (m.categories && m.categories.length) CATEGORIES = m.categories; ME = m.me || ME; }
+  // 覚えている中身がほかの人のものなら忘れる（同じタブで別の人がログインしたとき）
+  const who = (u && (u.demo ? 'demo' : u.name)) || '';
+  if (CACHE._who !== who) { CACHE = {}; cachePut('_who', who); }
+  // 開いたときは一覧を1回読むだけ（名前・権限・カテゴリもいっしょに届く）
+  const useList = m => { if (m && m.ok) { if (m.categories && m.categories.length) CATEGORIES = m.categories; ME = m.me || ME; } };
+  const h = location.hash.replace(/^#\/?/, '');
   window.addEventListener('hashchange', route);
+  if (!h) return route();                                   // 一覧の画面：一覧を読むついでに名前・権限も入る
+  if (CACHE['list{}']) { useList(CACHE['list{}']); route(); api('list').then(m => { if (m.ok) { cachePut('list{}', m); useList(m); } }); return; }
+  const m = await api('list');
+  if (m.ok) { useList(m); cachePut('list{}', m); }
   route();
 });
 </script>

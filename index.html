@@ -283,7 +283,7 @@ const REASONS = {
   no_token: 'ログインの期限が切れました。画面を開き直してください。', bad_token: 'ログインの期限が切れました。画面を開き直してください。',
   server_error: 'エラーが出ました。少し待ってからもう一度ためしてください。', network: 'ネットにつながっていないようです。',
   no_api: 'まだサーバーの設定が入っていません（API_URL）。',
-  not_admin: '金額を入れられるのは管理者だけです。', bad_budget: '事業所と金額（数字だけ）を入れてください。',
+  not_admin: '金額を入れられるのは管理者と施設長だけです。', not_your_dept: '施設長は、自分の所属の事業所の金額だけ入れられます。', bad_budget: '事業所と金額（数字だけ）を入れてください。',
 };
 
 /* ================= 小物 ================= */
@@ -461,6 +461,8 @@ function renderBudget(r) {
     const tot = k => set.reduce((t, e) => t + e[k], 0);
     const totB = tot('金額'), totRest = totB - tot('使った') - tot('予定');
     const depts = [...new Set([...r.budgets.map(b => normDept(b.所属)), ...r.items.map(i => normDept(i.所属))].filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ja'));
+    const mine = r.editDepts || null;   // null＝どこでも入れられる（管理者）、['ボヤージュ']＝施設長は自分の所属だけ
+    const canDept = d => r.canEdit && (!mine || mine.includes(normDept(d)));
     const row = e => {
       const has = e.金額 != null, rest = has ? e.金額 - e.使った - e.予定 : null, base = Math.max(e.金額 || 0, e.使った + e.予定, 1);
       const w = v => (v / base * 100).toFixed(1) + '%';
@@ -471,7 +473,7 @@ function renderBudget(r) {
         <div class="bud-n">${has ? `<span>決めた額 ${yen0(e.金額)}</span>` : ''}<span><i class="sw" style="background:var(--ao)"></i>使った ${yen0(e.使った)}</span><span><i class="sw" style="background:#9dbde0"></i>実行中の予定 ${yen0(e.予定)}</span>${e.検討中 ? `<span>検討中 ${yen0(e.検討中)}</span>` : ''}</div>
         ${e.メモ ? `<div class="small" style="margin-top:4px">${esc(e.メモ)}</div>` : ''}
         ${e.list.length ? `<details><summary>内訳 ${e.list.length}件</summary><ul>${e.list.map(i => `<li><a href="#/p/${encodeURIComponent(i.id)}">${esc(i.題名)}</a><span>${esc(i.kind)}・${yen0(i.amt)}</span></li>`).join('')}</ul></details>` : ''}
-        ${r.canEdit ? `<button class="small" data-ed="${esc(e.所属)}" style="color:var(--ao);font-weight:700;margin-top:6px">${has ? '金額を直す' : '金額を入れる'}</button>` : ''}
+        ${canDept(e.所属) ? `<button class="small" data-ed="${esc(e.所属)}" style="color:var(--ao);font-weight:700;margin-top:6px">${has ? '金額を直す' : '金額を入れる'}</button>` : ''}
       </div>`;
     };
     main.innerHTML = `
@@ -486,12 +488,13 @@ function renderBudget(r) {
       <div class="sec-label">事業所ごと</div>
       <div class="card">${rows.length ? rows.map(row).join('') : `<div class="empty">この期の金額はまだ入っていません。${r.canEdit ? '下から入れてね。' : ''}</div>`}</div>
       <div class="note small" style="margin-top:10px">「使った」は結果の報告で書いた実際の金額、「実行中の予定」は実行すると決めて、まだ報告していない提案の予定の金額です。残り＝決めた額−使った−実行中の予定。「検討中」（まだ意思決定していない提案）は残りから引いていません。</div>
-      ${r.canEdit ? `<div class="sec-label" id="bd-form-top">金額を入れる・直す（管理者）</div>
+      ${r.canEdit ? `<div class="sec-label" id="bd-form-top">金額を入れる・直す（${mine ? '施設長：' + esc(mine.join('・')) : '管理者'}）</div>
       <form class="card bud-edit" id="bd-form">
-        <input id="bd-dept" list="bd-depts" placeholder="事業所（例：ボヤージュ）" autocomplete="off"><datalist id="bd-depts">${depts.map(d => `<option value="${esc(d)}">`).join('')}</datalist>
+        ${mine ? (mine.length === 1 ? `<input id="bd-dept" value="${esc(mine[0])}" readonly aria-label="事業所">` : `<select id="bd-dept" aria-label="事業所">${mine.map(d => `<option>${esc(d)}</option>`).join('')}</select>`)
+          : `<input id="bd-dept" list="bd-depts" placeholder="事業所（例：ボヤージュ）" autocomplete="off"><datalist id="bd-depts">${depts.map(d => `<option value="${esc(d)}">`).join('')}</datalist>`}
         <div class="yen"><input id="bd-amt" inputmode="numeric" placeholder="金額（数字だけ。空にすると取り消し）"></div>
         <input id="bd-memo" placeholder="メモ（あれば。例：12月の理事会で決定）">
-        <div class="small">${esc(termLabel(budTerm))} に入れます。名簿の所属と同じ書き方にしてね（ちがうと別の事業所になります）。</div>
+        <div class="small">${esc(termLabel(budTerm))} に入れます。${mine ? '理事長が決めた額を入れてね。' : '名簿の所属と同じ書き方にしてね（ちがうと別の事業所になります）。'}</div>
         <button class="btn primary" type="submit" id="bd-save">保存</button>
       </form>` : ''}`;
     $('bd-term').onchange = e => { budTerm = e.target.value; draw(); };
